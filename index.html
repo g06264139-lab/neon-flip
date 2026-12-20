@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON FLIP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The game is drawn on this canvas -->
+  <canvas id="game"></canvas>
+
+  <!-- Score display (shown while playing) -->
+  <div id="hud" class="hidden">
+    <div id="score">0</div>
+    <div class="sub"><span id="best">BEST 0</span> &nbsp;•&nbsp; <span class="coin">●</span> <span id="coins">0</span></div>
+  </div>
+
+  <!-- Pause and mute buttons -->
+  <div id="hudButtons">
+    <button id="pauseBtn" class="icon hidden" title="Pause (P)">❚❚</button>
+    <button id="muteBtn" class="icon" title="Mute (M)">🔊</button>
+  </div>
+
+  <!-- Start menu -->
+  <div id="menu" class="overlay">
+    <h1>NEON<span>FLIP</span></h1>
+    <p class="tag">Flip gravity. Dodge the neon. Grab the coins.</p>
+    <button id="playBtn" class="btn">PLAY</button>
+    <p id="menuBest" class="best-line"></p>
+    <p class="hint">TAP · CLICK · SPACE to flip &nbsp;|&nbsp; P to pause &nbsp;|&nbsp; M to mute</p>
+  </div>
+
+  <!-- Pause screen -->
+  <div id="pause" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <button id="resumeBtn" class="btn">RESUME</button>
+    <button id="quitBtn" class="btn alt">MENU</button>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="over" class="overlay hidden">
+    <div class="panel">
+      <h2 class="danger">GAME OVER</h2>
+      <div class="label">SCORE</div>
+      <div class="big" id="finalScore">0</div>
+      <p id="newBest" class="newbest hidden">★ NEW BEST! ★</p>
+      <div class="stats">
+        <div class="stat"><span class="label">BEST</span><b id="finalBest">0</b></div>
+        <div class="stat"><span class="label"><i class="coin">●</i> COINS</span><b id="finalCoins">0</b></div>
+      </div>
+      <button id="restartBtn" class="btn">PLAY AGAIN</button>
+      <button id="menuBtn" class="btn alt">MENU</button>
+      <p class="hint">Tap anywhere or press SPACE to restart instantly</p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
